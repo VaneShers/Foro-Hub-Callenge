@@ -1,0 +1,23 @@
+CREATE TABLE Usuario (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    correoElectronico VARCHAR(150) NOT NULL UNIQUE,
+    contrasena VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE Curso (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE Topico (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    titulo VARCHAR(200) NOT NULL,
+    mensaje TEXT NOT NULL,
+    fechaCreacion DATETIME DEFAULT CURRENT_TIMESTAMP,
+    status ENUM('activo', 'inactivo') DEFAULT 'activo',
+    idAutor INT NOT NULL,
+    idCurso INT NOT NULL,
+    FOREIGN KEY (idAutor) REFERENCES Usuario(id) ON DELETE CASCADE,
+    FOREIGN KEY (idCurso) REFERENCES Curso(id) ON DELETE CASCADE
+);
